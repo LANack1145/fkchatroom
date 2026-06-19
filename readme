@@ -1,0 +1,11 @@
+主体为index.php，client.php，server.php，前端为chat.php，需同时开启index.php和chat.php
+```
+php -S localhost:8000 index.php
+php -S localhost:8000 chat.php
+
+api文档在api.md，测试脚本在test.php，需要同时开启mock_auth.php
+```
+php mock_auth.php
+test.php同理
+
+架构是分布式udp信令系统，api可以这样设计：监听服务端端口，收到@lr或@l，查数据库，验证用户名密码，返回bool，收到消息是@m，直接查数据库然后拿去处理，详见api.md
